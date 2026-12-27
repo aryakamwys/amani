@@ -1,12 +1,7 @@
 # Amani Cake
 
-Demo landing page and brownie catalog for Amani Cake, built with Next.js.
+Run `npm install` then `npm run dev`. Build with `npm run build`.
 
-## Run locally
+Set NEXT_PUBLIC_WHATSAPP_NUMBER to the store number with country code (digits only, e.g. 62 followed by the number without its initial zero) and rebuild. Without it, checkout previews the order locally. Shipping and QRIS are confirmed in chat. No database.
 
-```bash
-npm install
-npm run dev
-```
-
-The demo includes a product catalog, cart, checkout form, and WhatsApp order-message builder. The WhatsApp number is currently a placeholder. No database or payment processing is connected yet.
+The menu and generated brownie imagery are samples. Button and InputField adapt [Figma SDS](https://github.com/figma/sds) to native controls under the included MIT license.

@@ -1,45 +1,102 @@
 "use client";
 
-import { useMemo, useState } from "react";
-import { ArrowDown, ArrowRight, Check, ChevronDown, Heart, Minus, Plus, ShoppingBag, Sparkles, X } from "lucide-react";
+import { useRef, useState } from "react";
+import { ArrowDown, ArrowUpRight, Minus, Plus, ShoppingBag, X } from "lucide-react";
+import { Button, InputField } from "./ui";
 
-const products = [
-  { id: "classic", name: "Classic Choco", tag: "Favorit", price: 38000, desc: "Cokelat pekat, bagian tengahnya fudgy, pinggirannya tipis renyah.", color: "pink", emoji: "🍫", weight: "8 potong" },
-  { id: "cheese", name: "Choco Cheese", tag: "Cheesy!", price: 45000, desc: "Brownies cokelat dengan swirl keju lembut yang gurih-manis.", color: "yellow", emoji: "🧀", weight: "8 potong" },
-  { id: "almond", name: "Almond Hug", tag: "Crunchy", price: 48000, desc: "Taburan almond panggang untuk teman ngemil yang lebih seru.", color: "green", emoji: "🌰", weight: "8 potong" },
+const menu = [
+  {name:"Classic Choco", price:38000, desc:"Kulit tipis yang retak saat digigit, dengan bagian tengah yang lembap dan pekat."},
+  {name:"Choco Cheese", price:45000, desc:"Keju krim yang sedikit asin berpadu dengan adonan cokelat dalam motif marmer."},
+  {name:"Almond Hug", price:48000, desc:"Irisan almond panggang menambah renyah di setiap gigitan brownies cokelat."}
 ];
-type Cart = Record<string, number>;
-const rupiah = (n: number) => new Intl.NumberFormat("id-ID", { style: "currency", currency: "IDR", maximumFractionDigits: 0 }).format(n);
+const money = (n:number) => "Rp" + n.toLocaleString("id-ID");
+const shop = process.env.NEXT_PUBLIC_WHATSAPP_NUMBER?.trim();
+const ready = !!shop && /^[1-9]\d{7,14}$/.test(shop);
 
-export default function Home() {
-  const [cart, setCart] = useState<Cart>({});
-  const [checkout, setCheckout] = useState(false);
-  const [name, setName] = useState("");
-  const [delivery, setDelivery] = useState("Ambil sendiri");
-  const [address, setAddress] = useState("");
-  const [note, setNote] = useState("");
-  const [copied, setCopied] = useState(false);
-  const count = Object.values(cart).reduce((a, b) => a + b, 0);
-  const total = useMemo(() => products.reduce((sum, p) => sum + p.price * (cart[p.id] || 0), 0), [cart]);
-  const change = (id: string, delta: number) => setCart(old => ({ ...old, [id]: Math.max(0, (old[id] || 0) + delta) }));
-  const message = [
-    "Halo Amani Cake! Aku mau pesan brownies ya 🍫", "",
-    ...products.filter(p => cart[p.id]).map(p => `• ${p.name} (${p.weight}) x${cart[p.id]} — ${rupiah(p.price * cart[p.id])}`),
-    "", `Total: ${rupiah(total)}`, `Nama: ${name || "(belum diisi)"}`, `Pengiriman: ${delivery}`,
-    ...(delivery === "Diantar" && address ? [`Alamat: ${address}`] : []), ...(note ? [`Catatan: ${note}`] : []),
-  ].join("\n");
-  const waUrl = `https://wa.me/6281234567890?text=${encodeURIComponent(message)}`;
+function Photo({index}:{index:number}) {
+  return <div className={"photo p"+index} role="img" aria-label={index ? menu[index-1].name : "Tumpukan brownies cokelat dengan lapisan atas yang renyah"}/>;
+}
 
-  return <main>
-    <div className="announcement"><Sparkles size={14}/> Freshly baked, selalu pakai cinta <span>♡</span></div>
-    <header className="nav wrap"><a className="brand" href="#home"><span className="brand-mark">a<span>•</span></span><span>amani cake<small>little bites of happiness</small></span></a><nav><a href="#menu">Menu</a><a href="#story">Cerita kami</a><a href="#faq">Info</a></nav><button className="cart-pill" onClick={() => setCheckout(true)}><ShoppingBag size={17}/> Keranjang <b>{count}</b></button></header>
-    <section className="hero wrap" id="home"><div className="hero-copy"><div className="eyebrow"><span/> HOMEMADE WITH LOVE</div><h1>Brownies kecil,<br/><em>bahagia besar.</em></h1><p>Teman manis buat hari yang biasa jadi terasa spesial. Dibuat fresh dalam batch kecil, khusus buat kamu.</p><div className="hero-actions"><a className="button primary" href="#menu">Pilih brownies <ArrowRight size={17}/></a><a className="text-link" href="#story">Kenalan yuk <ArrowDown size={15}/></a></div><div className="hero-social"><div className="avatar-stack"><span>🍓</span><span>🍰</span><span>🤎</span></div><p><b>100% homemade</b><br/>dibuat segar setiap hari</p></div></div><div className="hero-art"><div className="hero-blob"></div><span className="float-heart">♡</span><span className="float-spark">✳</span><div className="cake-card"><div className="cake-photo">🍫</div><div className="cake-shadow"></div><div className="cake-caption"><span>fresh from our oven</span><b>choco brownies</b></div></div><div className="round-note">baked<br/>with ♡</div><div className="hero-sticker">GOOD<br/>MOOD<br/><span>FOOD!</span></div></div></section>
-    <div className="ticker"><span>MADE WITH LOVE</span> ✳ <span>BAKED FRESH</span> ♡ <span>SHARE THE SWEETNESS</span> ✳ <span>MADE WITH LOVE</span> ♡ <span>BAKED FRESH</span></div>
-    <section className="menu-section wrap" id="menu"><div className="section-heading"><div><div className="eyebrow">A LITTLE BOX OF JOY</div><h2>Menu <em>favorit</em> kamu</h2></div><p>Semua brownies dibuat fresh dan dikemas manis. Pilih rasa yang paling kamu suka!</p></div><div className="product-grid">{products.map(p=><article className={`product-card ${p.color}`} key={p.id}><div className="product-art"><span className="product-tag">{p.tag}</span><span className="product-emoji">{p.emoji}</span><button className="heart-button" aria-label="Suka"><Heart size={17}/></button><span className="art-sprinkle">✳</span></div><div className="product-info"><div className="product-title"><h3>{p.name}</h3><span>{p.weight}</span></div><p>{p.desc}</p><div className="product-bottom"><b>{rupiah(p.price)}</b>{cart[p.id] ? <div className="stepper"><button onClick={()=>change(p.id,-1)} aria-label="Kurangi"><Minus size={15}/></button><b>{cart[p.id]}</b><button onClick={()=>change(p.id,1)} aria-label="Tambah"><Plus size={15}/></button></div> : <button className="add-button" onClick={()=>change(p.id,1)}><Plus size={15}/> Tambah</button>}</div></div></article>)}</div><div className="menu-foot"><span>♡</span> Freshly baked, happy tummy <button onClick={()=>setCheckout(true)}>Lihat keranjang <ArrowRight size={15}/></button></div></section>
-    <section className="story" id="story"><div className="story-inner wrap"><div className="story-art"><div className="story-circle">🍓</div><span className="story-doodle">sweet<br/>things<br/>inside!</span><span className="story-star">✳</span></div><div className="story-copy"><div className="eyebrow">A NOTE FROM AMANI</div><h2>Manisnya dibuat<br/>dengan <em>sepenuh hati.</em></h2><p>Amani Cake lahir dari dapur kecil dan kecintaan pada brownies yang chewy, rich, dan bikin senyum. Tiap box dibuat fresh dalam batch kecil—biar sampai di kamu tetap jadi momen yang spesial.</p><div className="signature">with love, <b>Amani ♡</b></div></div></div></section>
-    <section className="how wrap" id="faq"><div className="eyebrow">EASY PEASY</div><h2>Pesan manisnya, <em>gampang kok.</em></h2><div className="steps"><div><span>01</span><b>Pilih brownies</b><p>Tambah rasa favoritmu ke keranjang.</p></div><div><span>02</span><b>Isi detail</b><p>Tulis nama dan pilih cara menerima.</p></div><div><span>03</span><b>Chat via WhatsApp</b><p>Detail pesanan langsung siap dikirim.</p></div></div></section>
-    <footer><div className="wrap footer-inner"><a className="brand" href="#home"><span className="brand-mark">a<span>•</span></span><span>amani cake<small>little bites of happiness</small></span></a><p>Brownies yang bikin hari ikut manis ♡</p><span>© 2025 Amani Cake</span></div></footer>
-
-    {checkout && <div className="modal-backdrop" onClick={()=>setCheckout(false)}><section className="checkout-modal" onClick={e=>e.stopPropagation()}><button className="modal-close" onClick={()=>setCheckout(false)} aria-label="Tutup"><X/></button><div className="eyebrow">ALMOST THERE ♡</div><h2>Pesanan <em>kamu</em></h2>{count===0 ? <div className="empty-cart"><span>🧁</span><p>Keranjangmu masih kosong nih.</p><button className="button primary" onClick={()=>setCheckout(false)}>Lihat menu</button></div> : <><div className="cart-list">{products.filter(p=>cart[p.id]).map(p=><div className="cart-row" key={p.id}><span>{p.emoji}</span><div><b>{p.name}</b><small>{rupiah(p.price)} / box</small></div><div className="stepper"><button onClick={()=>change(p.id,-1)}><Minus size={14}/></button><b>{cart[p.id]}</b><button onClick={()=>change(p.id,1)}><Plus size={14}/></button></div><strong>{rupiah(p.price*cart[p.id])}</strong></div>)}</div><div className="total-row"><span>Total sementara</span><b>{rupiah(total)}</b></div><label className="form-label">Nama kamu<input value={name} onChange={e=>setName(e.target.value)} placeholder="Nama penerima"/></label><label className="form-label">Mau diterima dengan cara apa?<span className="select-wrap"><select value={delivery} onChange={e=>setDelivery(e.target.value)}><option>Ambil sendiri</option><option>Diantar</option></select><ChevronDown size={16}/></span></label>{delivery==="Diantar"&&<label className="form-label">Alamat pengantaran<textarea value={address} onChange={e=>setAddress(e.target.value)} placeholder="Nama jalan, nomor rumah, patokan..." rows={2}/></label>}<label className="form-label">Catatan kecil <span className="optional">opsional</span><input value={note} onChange={e=>setNote(e.target.value)} placeholder="Contoh: jangan pakai pita"/></label><a className="button primary wa-button" href={waUrl} target="_blank" rel="noreferrer"><span>☏</span> Lanjut pesan lewat WhatsApp <ArrowRight size={17}/></a><p className="modal-hint">Pesanan dan totalnya akan muncul di chat WhatsApp kamu.</p></>}</section></div>}
-  </main>;
+export default function Home(){
+  const dialog = useRef<HTMLDialogElement>(null);
+  const [qty,setQty] = useState([0,0,0]);
+  const [delivery,setDelivery] = useState(false);
+  const [draft,setDraft] = useState("");
+  const count = qty.reduce((a,b)=>a+b,0);
+  const total = menu.reduce((s,p,i)=>s+p.price*qty[i],0);
+  function change(i:number,d:number){
+    setDraft("");
+    setQty(old=>old.map((n,j)=>i===j ? Math.max(0,n+d) : n));
+  }
+  function quantity(i:number){
+    const name = menu[i].name;
+    return qty[i] ? <div className="step">
+      <Button size="small" variant="subtle" aria-label={"Kurangi "+name} onClick={()=>change(i,-1)}><Minus size={15}/></Button>
+      <output>{qty[i]}</output>
+      <Button size="small" variant="subtle" aria-label={"Tambah "+name} onClick={()=>change(i,1)}><Plus size={15}/></Button>
+    </div> : <Button variant="subtle" onClick={()=>change(i,1)} aria-label={"Tambah "+name}>Tambah <Plus size={16}/></Button>;
+  }
+  function order(form:HTMLFormElement){
+    const data = new FormData(form);
+    const field = (key:string)=>String(data.get(key)??"").trim();
+    const text = [
+      "Halo Amani Cake, saya mau pesan", "",
+      ...menu.flatMap((p,i)=>qty[i] ? [qty[i]+" × "+p.name+" (8 potong/kotak) — "+money(qty[i]*p.price)] : []),
+      "", "Total brownies: "+money(total), "Nama: "+field("nama"), "WhatsApp: "+field("hp"),
+      delivery ? "Diantar ke: "+field("alamat") : "Ambil sendiri",
+      field("catatan") && "Catatan: "+field("catatan"),
+      "Mohon konfirmasi total"+(delivery?" termasuk ongkir":"")+" dan kirim QRIS. Terima kasih!"
+    ].filter(Boolean).join("\n");
+    setDraft(text);
+    if(ready) window.open("https://wa.me/"+shop+"?text="+encodeURIComponent(text),"_blank","noopener,noreferrer");
+  }
+  const open = ()=>dialog.current?.showModal();
+  return <>
+    <header id="atas">
+      <nav><a href="#menu">Menu</a><a href="#info">Cara pesan</a></nav>
+      <a className="logo" href="#atas">amani<em>cake</em></a>
+      <Button variant="subtle" onClick={open}><ShoppingBag size={19}/><span>Keranjang</span> ({count})</Button>
+    </header>
+    <main>
+      <section className="hero">
+        <div className="intro">
+          <h1>Brownies<br/><i>rumahan.</i></h1>
+          <p>Cokelat pekat, tengahnya lembut, pinggirnya renyah. Pilih satu dari tiga rasa, atau bawa pulang semuanya.</p>
+          <a className="cta" href="#menu">Pilih brownies <ArrowDown size={18}/></a>
+        </div>
+        <Photo index={0}/>
+      </section>
+      <section id="menu">
+        <div className="line"><h2>Pilih rasa</h2><span>8 potong per kotak</span></div>
+        <div className="grid">{menu.map((p,i)=><article key={p.name}>
+          <Photo index={i+1}/><h3>{p.name}</h3><p>{p.desc}</p>
+          <div className="line"><strong>{money(p.price)}</strong>{quantity(i)}</div>
+        </article>)}</div>
+      </section>
+      <section id="info"><h2>Cara pesan</h2><div>
+        <details open><summary>Bagaimana cara memesan?</summary><p>Tambahkan brownies ke keranjang, isi data penerima, lalu kirim ringkasan pesanan lewat WhatsApp.</p></details>
+        <details><summary>Bisa diantar?</summary><p>Pilih Diantar dan isi alamat. Kami konfirmasi jangkauan, ongkir, dan waktu pengantaran lewat WhatsApp. Kamu juga bisa ambil sendiri.</p></details>
+        <details><summary>Kapan saya bayar?</summary><p>Tunggu konfirmasi pesanan dan total akhir dari kami. Kode QRIS akan kami kirim lewat WhatsApp.</p></details>
+      </div></section>
+    </main>
+    <footer><a className="logo" href="#atas">amani<em>cake</em></a><a href="#atas">Kembali ke atas ↑</a></footer>
+    {count>0 && <Button className="floating" onClick={open}>{count} kotak · {money(total)} <ShoppingBag size={18}/></Button>}
+    <dialog ref={dialog} aria-labelledby="title" onClick={e=>{if(e.target===dialog.current)dialog.current.close()}}>
+      <div className="sheet">
+        <div className="line"><h2 id="title">Keranjang</h2><Button variant="subtle" aria-label="Tutup" onClick={()=>dialog.current?.close()}><X/></Button></div>
+        {!count ? <><p>Belum ada brownies di keranjang.</p><a className="cta" href="#menu" onClick={()=>dialog.current?.close()}>Lihat menu</a></> :
+        <form onChange={()=>setDraft("")} onSubmit={e=>{e.preventDefault();order(e.currentTarget)}}>
+          {menu.map((p,i)=>qty[i]>0 && <div className="item" key={p.name}><Photo index={i+1}/><div>{p.name}<br/><small>{money(qty[i]*p.price)}</small></div>{quantity(i)}</div>)}
+          <div className="line"><strong>Total brownies</strong><strong>{money(total)}</strong></div>
+          <InputField label="Nama penerima" name="nama" autoComplete="name" required pattern=".*\S.*"/>
+          <InputField label="Nomor WhatsApp" type="tel" name="hp" autoComplete="tel" required pattern="[+]?[0-9]{8,15}" placeholder="08…"/>
+          <label>Cara menerima<select value={delivery?"Diantar":"Ambil sendiri"} onChange={e=>setDelivery(e.target.value==="Diantar")}><option>Ambil sendiri</option><option>Diantar</option></select></label>
+          {delivery && <InputField label="Alamat lengkap" name="alamat" required pattern=".*\S.*" description="Ongkir dikonfirmasi lewat WhatsApp."/>}
+          <InputField label="Catatan (opsional)" name="catatan"/>
+          <Button type="submit">{ready?"Lanjut ke WhatsApp":"Pratinjau pesan WhatsApp"} <ArrowUpRight size={18}/></Button>
+          {draft && <label>{ready?"Ringkasan pesanan":"Demo · Pesan belum dikirim"}<textarea readOnly rows={9} value={draft} onFocus={e=>e.target.select()}/></label>}
+        </form>}
+      </div>
+    </dialog>
+  </>;
 }
