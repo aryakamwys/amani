@@ -7,7 +7,6 @@ export function PastryProvider({children}:{children:ReactNode}){
   useEffect(()=>{try{setEn(localStorage.getItem("amani-lang")==="en")}catch{}},[]);
   useEffect(()=>{
     document.documentElement.lang=en?"en":"id";
-    document.title=en?"Amani Pastry — Homemade brownies":"Amani Pastry — Brownies rumahan";
   },[en]);
   function toggle(){
     try{localStorage.setItem("amani-lang",en?"id":"en")}catch{}

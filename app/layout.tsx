@@ -6,7 +6,9 @@ const bodoni = Bodoni_Moda({subsets:["latin"],weight:"500",variable:"--bodoni",d
 import { PastryProvider, Splash } from "./pastry";
 
 export const metadata: Metadata = {
-  title: "Amani Pastry — brownies kecil, bahagia besar",
+  title: "Amani Pastry",
+  openGraph: { title: "Amani Pastry" },
+  twitter: { title: "Amani Pastry" },
   description: "Brownies homemade lembut dan fudgy dari Amani Pastry. Pilih favoritmu dan pesan lewat WhatsApp.",
 };
 
