@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { ArrowUpRight, Minus, Plus, ShoppingBag, X } from "lucide-react";
-import { useLanguage, Language, Splash } from "./pastry";
+import { useLanguage, Language } from "./pastry";
 import { Button, InputField } from "./ui";
 
 const menu = [
@@ -99,7 +99,7 @@ export default function Home(){
   }
   const open = ()=>dialog.current?.showModal();
   return <>
-    <Splash/>
+
     <main id="atas">
       <section className="hero" ref={hero}>
         <header>

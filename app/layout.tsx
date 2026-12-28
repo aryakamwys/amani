@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import "./globals.css";
-import { PastryProvider } from "./pastry";
+import { PastryProvider, Splash } from "./pastry";
 
 export const metadata: Metadata = {
   title: "Amani Pastry — brownies kecil, bahagia besar",
@@ -8,5 +8,5 @@ export const metadata: Metadata = {
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
-  return <html lang="id"><body><PastryProvider>{children}</PastryProvider></body></html>;
+  return <html lang="id"><body><PastryProvider><Splash/>{children}</PastryProvider></body></html>;
 }
