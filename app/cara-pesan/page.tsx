@@ -19,10 +19,13 @@ export default function Guide(){
           <h2><span>{i+1}</span>{title}</h2>
           <p>{body}</p>
         </section>
-        {i<steps.length-1 && <svg className="trail" aria-hidden="true" viewBox="0 0 180 86" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round">
+        {i<steps.length-1 && <><svg className="trail" aria-hidden="true" viewBox="0 0 180 86" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round">
           <path d="M6 6C39 74 112 63 95 30C80 4 32 80 171 75M154 61L172 75L152 84"/>
-        </svg>}
+        </svg>
+        <svg className="down-trail" aria-hidden="true" viewBox="0 0 100 124" fill="none" stroke="currentColor" strokeWidth="3.6" strokeLinecap="round" strokeLinejoin="round">
+          <path d="M25 4C83 13 88 62 53 61C22 60 41 25 60 52C70 67 57 98 38 116M34 93Q35 108 37 118L60 110"/>
+        </svg></>}
       </li>)}</ol>
-    <a className="cta" href="/#menu">{t("Pilih brownies","Choose brownies")} →</a>
+    <a className="cta" href="/#menu">{t("Pilih brownies","Choose brownies")}<svg aria-hidden="true" width="52" height="26" viewBox="0 0 52 26" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round"><path d="M2 18Q19 7 48 13M36 3L49 13L35 23"/></svg></a>
   </main>
 }

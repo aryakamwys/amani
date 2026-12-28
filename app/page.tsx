@@ -158,7 +158,7 @@ export default function Home(){
           )}
         </div>
       </section>
-      <section className="guideLink"><a href="/cara-pesan">{t("Cara pesan","How to order")} ↗</a></section>
+      <section className="guideLink"><a href="/cara-pesan">{t("Cara pesan","How to order")}<svg aria-hidden="true" width="52" height="26" viewBox="0 0 52 26" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round"><path d="M2 18Q19 7 48 13M36 3L49 13L35 23"/></svg></a></section>
     </main>
     <footer><a className="logo" href="#atas">Amani Pastry</a><a href="#atas">{t("Kembali ke atas ↑","Back to top ↑")}</a></footer>
     {count>0 && <Button className="floating" onClick={open}>{count} {en ? (count===1?"box":"boxes") : "kotak"} · {money(total)} <ShoppingBag size={18}/></Button>}

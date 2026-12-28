@@ -256,14 +256,15 @@ nav a:hover,.bag:hover{color:inherit;background:#ffffff18;text-decoration:none}
   .guide header .logo{font-size:clamp(18px,5vw,26px)}
   .guide h1{margin:36px 0 18px}
   .guide li,.guide li:nth-child(even){flex-direction:column;text-align:center;gap:14px}
-  .guide li+li{margin-top:90px}
+  .guide li+li{margin-top:152px}
   .person{width:min(72vw,280px)}
   .guide section{max-width:440px}
   .guide h2{font-size:clamp(28px,7.5vw,38px)}
   .guide h2 span{display:inline-block;vertical-align:middle;margin:0 10px 4px 0}
   .guide p{margin:12px auto 0;font-size:18px}
-  .trail{width:94px;left:calc(50% - 47px);top:calc(100% + 26px);transform:rotate(40deg)}
-  .guide li:nth-child(even) .trail{transform:scaleX(-1) rotate(40deg)}
+  .trail{display:none}
+  .guide .down-trail{display:block;position:absolute;top:calc(100% + 14px);left:calc(50% - 50px);width:100px;height:124px;color:#b03326}
+  .guide li:nth-child(even) .down-trail{transform:scaleX(-1)}
   .hero{height:clamp(560px,78svh,730px)}
   .hero .intro{top:128px}
   .hero .intro p{font-size:16px;width:86%;max-width:36ch;text-wrap:balance}
@@ -312,3 +313,6 @@ nav a:hover,.bag:hover{color:inherit;background:#ffffff18;text-decoration:none}
 @media(min-width:761px) and (prefers-reduced-motion:reduce){
   .motion-toggle{display:block;font-size:12px;text-decoration:underline}
 }
+
+.down-trail{display:none}
+.guideLink a{display:inline-flex;align-items:center;gap:16px}
