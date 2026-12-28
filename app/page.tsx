@@ -66,12 +66,22 @@ export default function Home(){
         </div>
         <Photo index={0}/>
       </section>
-      <section id="menu">
-        <div className="line"><h2>Pilih rasa</h2><span>8 potong per kotak</span></div>
-        <div className="grid">{menu.map((p,i)=><article key={p.name}>
-          <Photo index={i+1}/><h3>{p.name}</h3><p>{p.desc}</p>
-          <div className="line"><strong>{money(p.price)}</strong>{quantity(i)}</div>
-        </article>)}</div>
+      <section id="menu" aria-labelledby="menu-title">
+        <h2 id="menu-title">Tiga rasa brownies<br/>dari dapur Amani</h2>
+        <p className="portion">8 potong per kotak</p>
+        <div className="flavours">
+          {menu.map((p,i)=>
+            <article key={p.name}>
+              <div className="description">
+                <h3>{p.name}</h3>
+                <p>{p.desc}</p>
+                <div className="line"><strong>{money(p.price)}</strong>{quantity(i)}</div>
+              </div>
+              <div className={"cutout flavour-"+i} role="img" aria-label={p.name}/>
+              {i===1 && <div className="cutout bites" aria-hidden="true"/>}
+            </article>
+          )}
+        </div>
       </section>
       <section id="info"><h2>Cara pesan</h2><div>
         <details open><summary>Bagaimana cara memesan?</summary><p>Tambahkan brownies ke keranjang, isi data penerima, lalu kirim ringkasan pesanan lewat WhatsApp.</p></details>
