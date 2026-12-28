@@ -12,8 +12,8 @@ const menu = [
   {name:"Almond Hug", price:48000, desc:"Irisan almond panggang menambah renyah di setiap gigitan brownies cokelat."}
 ];
 const money = (n:number) => "Rp" + n.toLocaleString("id-ID");
-const shop = process.env.NEXT_PUBLIC_WHATSAPP_NUMBER?.trim();
-const ready = !!shop && /^[1-9]\d{7,14}$/.test(shop);
+const shop = (process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || "").replace(/[+()\s-]/g,"").replace(/^0/,"62");
+const recipient = /^[1-9]\d{7,14}$/.test(shop) ? shop : "";
 
 function Photo({index}:{index:number}) {
   return <div className={"photo p"+index} role="img" aria-label={index ? menu[index-1].name : "Tumpukan brownies cokelat dengan lapisan atas yang renyah"}/>;
@@ -77,12 +77,9 @@ export default function Home(){
     } catch {}
   },[]);
   const [delivery,setDelivery] = useState(false);
-  const [draft,setDraft] = useState("");
-  useEffect(()=>setDraft(""),[en]);
   const count = qty.reduce((a,b)=>a+b,0);
   const total = menu.reduce((s,p,i)=>s+p.price*qty[i],0);
   function change(i:number,d:number){
-    setDraft("");
     const next = qty.map((n,j)=>i===j ? Math.max(0,n+d) : n);
     setQty(next);
     try {sessionStorage.setItem("amani-cart", JSON.stringify(next))} catch {}
@@ -98,23 +95,28 @@ export default function Home(){
   function order(form:HTMLFormElement){
     const data = new FormData(form);
     const field = (key:string)=>String(data.get(key)??"").trim();
-    const text = en ? [
-      "Hello Amani Pastry, I would like to order",
-      ...menu.flatMap((p,i)=>qty[i] ? [qty[i]+" × "+p.name+" — "+money(qty[i]*p.price)] : []),
-      "Subtotal: "+money(total), "Name: "+field("nama"), "WhatsApp: "+field("hp"),
-      delivery ? "Deliver to: "+field("alamat") : "Pickup",
-      field("catatan") && "Note: "+field("catatan"),
-      delivery ? "Please confirm the total including delivery and send the QRIS code." : "Please confirm the total and send the QRIS code."
-    ].filter(Boolean).join("\n") : [
-      "Halo Amani Pastry, saya mau pesan", "",
-      ...menu.flatMap((p,i)=>qty[i] ? [qty[i]+" × "+p.name+" — "+money(qty[i]*p.price)] : []),
-      "", "Total brownies: "+money(total), "Nama: "+field("nama"), "WhatsApp: "+field("hp"),
-      delivery ? "Diantar ke: "+field("alamat") : "Ambil sendiri",
-      field("catatan") && "Catatan: "+field("catatan"),
-      "Mohon konfirmasi total"+(delivery?" termasuk ongkir":"")+" dan kirim QRIS. Terima kasih!"
-    ].filter(Boolean).join("\n");
-    setDraft(text);
-    if(ready) window.open("https://wa.me/"+shop+"?text="+encodeURIComponent(text),"_blank","noopener,noreferrer");
+    const items = menu.filter((_,i)=>qty[i]>0);
+    const lines = items.map((product,index)=>{
+      const amount = qty[menu.indexOf(product)];
+      return (index+1)+". "+product.name+" × "+amount+" ("+money(amount*product.price)+")";
+    });
+    const text = [
+      t("Halo Amani Pastry, saya mau pesan brownies.","Hi Amani Pastry, I'd like to order brownies."),
+      "",
+      ...lines,
+      "",
+      "*"+t("Total brownies","Brownie subtotal")+": "+money(total)+"*",
+      "",
+      t("Nama: ","Name: ")+field("nama"),
+      "WhatsApp: "+field("hp"),
+      delivery ? t("Alamat pengiriman: ","Delivery address: ")+field("alamat") : t("Ambil sendiri","Pickup"),
+      ...(field("catatan") ? [t("Catatan: ","Note: ")+field("catatan")] : []),
+      "",
+      delivery
+        ? t("Boleh konfirmasi total termasuk ongkir dan kirim QRIS? Terima kasih.","Please confirm the total with delivery and send the QRIS code. Thank you.")
+        : t("Boleh kirim QRIS untuk pembayaran? Terima kasih.","Please send the QRIS code for payment. Thank you.")
+    ].join("\n");
+    window.location.assign("https://wa.me/"+recipient+"?text="+encodeURIComponent(text));
   }
   const open = ()=>dialog.current?.showModal();
   return <>
@@ -166,7 +168,7 @@ export default function Home(){
       <div className="sheet">
         <div className="line"><h2 id="title">{t("Keranjang","Cart")}</h2><Button variant="subtle" aria-label={t("Tutup","Close")} onClick={()=>dialog.current?.close()}><X/></Button></div>
         {!count ? <><p>{t("Belum ada brownies di keranjang.","Your cart is empty.")}</p><a className="cta" href="#menu" onClick={()=>dialog.current?.close()}>{t("Lihat menu","View menu")}</a></> :
-        <form onChange={()=>setDraft("")} onSubmit={e=>{e.preventDefault();order(e.currentTarget)}}>
+        <form onSubmit={e=>{e.preventDefault();order(e.currentTarget)}}>
           {menu.map((p,i)=>qty[i]>0 && <div className="item" key={p.name}><Photo index={i+1}/><div>{p.name}<br/><small>{money(qty[i]*p.price)}</small></div>{quantity(i)}</div>)}
           <div className="line"><strong>{t("Total brownies","Subtotal")}</strong><strong>{money(total)}</strong></div>
           <InputField label={t("Nama penerima","Recipient name")} name="nama" autoComplete="name" required pattern=".*\S.*"/>
@@ -174,8 +176,7 @@ export default function Home(){
           <label>{t("Cara menerima","Order method")}<select value={delivery?"delivery":"pickup"} onChange={e=>setDelivery(e.target.value==="delivery")}><option value="pickup">{t("Ambil sendiri","Pickup")}</option><option value="delivery">{t("Diantar","Delivery")}</option></select></label>
           {delivery && <InputField label={t("Alamat lengkap","Delivery address")} name="alamat" required pattern=".*\S.*" description={t("Ongkir dikonfirmasi lewat WhatsApp.","Delivery fees are confirmed on WhatsApp.")}/>}
           <InputField label={t("Catatan (opsional)","Notes (optional)")} name="catatan"/>
-          <Button type="submit">{ready?t("Lanjut ke WhatsApp","Continue to WhatsApp"):t("Pratinjau pesan WhatsApp","Preview WhatsApp message")} <ArrowUpRight size={18}/></Button>
-          {draft && <label>{ready?t("Ringkasan pesanan","Order summary"):t("Demo · Pesan belum dikirim","Demo · Message not sent")}<textarea readOnly rows={9} value={draft} onFocus={e=>e.target.select()}/></label>}
+          <Button type="submit">{t("Lanjut ke WhatsApp","Continue to WhatsApp")} <ArrowUpRight size={18}/></Button>
         </form>}
       </div>
     </dialog>
