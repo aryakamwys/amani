@@ -26,8 +26,8 @@ export function Splash(){
   const [phase,setPhase] = useState("waiting");
   useEffect(()=>{
     setPhase("playing");
-    const exit = window.setTimeout(()=>setPhase("leaving"),2300);
-    const remove = window.setTimeout(()=>setPhase("done"),2750);
+    const exit = window.setTimeout(()=>setPhase("leaving"),800);
+    const remove = window.setTimeout(()=>setPhase("done"),1000);
     return ()=>{ window.clearTimeout(exit); window.clearTimeout(remove); };
   },[]);
   if(phase==="done") return null;
