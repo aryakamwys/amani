@@ -1,5 +1,4 @@
 "use client";
-import { CakeSlice, Bike, MessageCircleHeart, QrCode } from "lucide-react";
 import { Language, useLanguage } from "../pastry";
 
 export default function Guide(){
@@ -13,9 +12,17 @@ export default function Guide(){
   return <main className="guide">
     <header><a className="logo" href="/">Amani Pastry</a><nav><a href="/#menu">Menu</a><Language/></nav></header>
     <h1>{t("Cara pesan","How to order")}</h1>
-    <ol>{[CakeSlice,Bike,MessageCircleHeart,QrCode].map((Icon,i)=>
-      <li key={i}><div><Icon size={38} strokeWidth={1.6}/><b>{i+1}</b></div>
-        <section><h2>{steps[i][0]}</h2><p>{steps[i][1]}</p></section></li>)}</ol>
+    <ol>{steps.map(([title,body],i)=>
+      <li key={i}>
+        <div className={"person person-"+i} aria-hidden="true"/>
+        <section>
+          <h2><span>{i+1}</span>{title}</h2>
+          <p>{body}</p>
+        </section>
+        {i<steps.length-1 && <svg className="trail" aria-hidden="true" viewBox="0 0 180 86" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round">
+          <path d="M6 6C39 74 112 63 95 30C80 4 32 80 171 75M154 61L172 75L152 84"/>
+        </svg>}
+      </li>)}</ol>
     <a className="cta" href="/#menu">{t("Pilih brownies","Choose brownies")} →</a>
   </main>
 }
