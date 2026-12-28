@@ -205,7 +205,7 @@ nav a:hover,.bag:hover{color:inherit;background:#ffffff18;text-decoration:none}
 
 @media(prefers-reduced-motion:no-preference){
   html{scroll-behavior:smooth}
-  .hero{position:sticky;top:0;z-index:0}
+
 }
 
 .language{min-height:44px;font-size:13px;white-space:nowrap}
@@ -221,7 +221,7 @@ nav a:hover,.bag:hover{color:inherit;background:#ffffff18;text-decoration:none}
   .hero .intro{top:26%}
 }
 @media(prefers-reduced-motion:no-preference){
-  .hero{filter:blur(var(--blur,0px))}
+
 
   .guide li{animation:appear .5s ease-out backwards}
   .guide li:nth-child(2){animation-delay:.1s}
@@ -301,8 +301,7 @@ nav a:hover,.bag:hover{color:inherit;background:#ffffff18;text-decoration:none}
 }
 
 #menu{transform:translate3d(0,var(--lift,0px),0)}
-.motion-toggle{display:none}
-.hero.motion-on{position:sticky;top:0;z-index:0;filter:blur(var(--blur,0px))}
+.hero{position:sticky;top:0;z-index:0;filter:blur(var(--blur,0px))}
 @media(min-width:761px){
   .hero .intro,.hero .showcase span{will-change:translate}
   .hero .intro{transform:none}
@@ -310,9 +309,7 @@ nav a:hover,.bag:hover{color:inherit;background:#ffffff18;text-decoration:none}
   .hero .showcase span:nth-child(2){transform:rotate(5deg)}
   .hero .showcase span:last-child{transform:rotate(10deg)}
 }
-@media(min-width:761px) and (prefers-reduced-motion:reduce){
-  .motion-toggle{display:block;font-size:12px;text-decoration:underline}
-}
+
 
 .down-trail{display:none}
 .guideLink a{display:inline-flex;align-items:center;gap:16px}

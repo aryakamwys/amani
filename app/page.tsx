@@ -22,12 +22,10 @@ function Photo({index}:{index:number}) {
 export default function Home(){
   preload("/menu-v2.webp",{as:"image",fetchPriority:"high"});
   const {en,t} = useLanguage();
-  const [motionOn,setMotionOn] = useState(false);
   const hero = useRef<HTMLElement>(null);
   useEffect(() => {
     const node = hero.current;
     if (!node) return;
-    const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
     const menuNode = document.getElementById("menu")!;
     const desktop = window.matchMedia("(min-width:761px)");
     const layers = node.querySelectorAll<HTMLElement>(".intro,.showcase span");
@@ -36,7 +34,7 @@ export default function Home(){
     let frame = 0;
     const paint = () => {
       frame = 0;
-      const offset = motion.matches && !motionOn ? 0 : Math.min(height, Math.max(0, window.scrollY));
+      const offset = Math.min(height, Math.max(0, window.scrollY));
       if(offset === last) return;
       last = offset;
       const progress = offset / Math.max(1,height);
@@ -60,14 +58,12 @@ export default function Home(){
     paint();
     window.addEventListener("scroll", schedule, {passive:true});
     window.addEventListener("resize", resize);
-    motion.addEventListener("change", schedule);
     return () => {
       cancelAnimationFrame(frame);
       window.removeEventListener("scroll", schedule);
       window.removeEventListener("resize", resize);
-      motion.removeEventListener("change", schedule);
     };
-  }, [motionOn]);
+  }, []);
   const dialog = useRef<HTMLDialogElement>(null);
   const [qty,setQty] = useState([0,0,0]);
   useEffect(()=>{
@@ -122,14 +118,13 @@ export default function Home(){
   return <>
 
     <main id="atas">
-      <section className={motionOn?"hero motion-on":"hero"} ref={hero}>
+      <section className="hero" ref={hero}>
         <header>
           <a className="logo" href="#atas">Amani Pastry</a>
           <nav aria-label={t("Navigasi utama","Main navigation")}>
             <a href="#menu">Menu</a>
             <a href="/cara-pesan">{t("Cara pesan","How to order")}</a>
             <Language/>
-            <button className="motion-toggle" aria-pressed={motionOn} onClick={()=>setMotionOn(!motionOn)}>{motionOn?t("Matikan gerak","Motion off"):t("Aktifkan gerak","Motion on")}</button>
             <Button variant="subtle" className="bag" onClick={open} aria-label={t(`Keranjang, ${count} kotak`, `Cart, ${count}`)}>
               <ShoppingBag size={19}/>{count > 0 && count}
             </Button>
