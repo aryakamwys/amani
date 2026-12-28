@@ -1,7 +1,7 @@
 "use client";
 
 import { useRef, useState } from "react";
-import { ArrowDown, ArrowUpRight, Minus, Plus, ShoppingBag, X } from "lucide-react";
+import { ArrowDown, ArrowUpRight, CakeSlice, Minus, Plus, ShoppingBag, X } from "lucide-react";
 import { Button, InputField } from "./ui";
 
 const menu = [
@@ -40,7 +40,7 @@ export default function Home(){
     const data = new FormData(form);
     const field = (key:string)=>String(data.get(key)??"").trim();
     const text = [
-      "Halo Amani Cake, saya mau pesan", "",
+      "Halo Amani Pastry, saya mau pesan", "",
       ...menu.flatMap((p,i)=>qty[i] ? [qty[i]+" × "+p.name+" (8 potong/kotak) — "+money(qty[i]*p.price)] : []),
       "", "Total brownies: "+money(total), "Nama: "+field("nama"), "WhatsApp: "+field("hp"),
       delivery ? "Diantar ke: "+field("alamat") : "Ambil sendiri",
@@ -52,12 +52,19 @@ export default function Home(){
   }
   const open = ()=>dialog.current?.showModal();
   return <>
+    <div className="splash" aria-hidden="true"><CakeSlice size={80} strokeWidth={1.45} fill="#f4c9b8"/></div>
     <header id="atas">
-      <nav><a href="#menu">Menu</a><a href="#info">Cara pesan</a></nav>
-      <a className="logo" href="#atas">amani<em>cake</em></a>
-      <Button variant="subtle" onClick={open}><ShoppingBag size={19}/><span>Keranjang</span> ({count})</Button>
+      <a className="logo" href="#atas">Amani Pastry</a>
+      <nav aria-label="Navigasi utama">
+        <a href="#home">Beranda</a>
+        <a href="#menu">Menu</a>
+        <a href="#info">Cara pesan</a>
+        <Button variant="subtle" className="bag" onClick={open} aria-label={`Keranjang, ${count} kotak`}>
+          <ShoppingBag size={17}/><span>Keranjang</span> ({count})
+        </Button>
+      </nav>
     </header>
-    <main>
+    <main id="home">
       <section className="hero">
         <div className="intro">
           <h1>Brownies<br/><i>rumahan.</i></h1>
@@ -89,7 +96,7 @@ export default function Home(){
         <details><summary>Kapan saya bayar?</summary><p>Tunggu konfirmasi pesanan dan total akhir dari kami. Kode QRIS akan kami kirim lewat WhatsApp.</p></details>
       </div></section>
     </main>
-    <footer><a className="logo" href="#atas">amani<em>cake</em></a><a href="#atas">Kembali ke atas ↑</a></footer>
+    <footer><a className="logo" href="#atas">Amani Pastry</a><a href="#atas">Kembali ke atas ↑</a></footer>
     {count>0 && <Button className="floating" onClick={open}>{count} kotak · {money(total)} <ShoppingBag size={18}/></Button>}
     <dialog ref={dialog} aria-labelledby="title" onClick={e=>{if(e.target===dialog.current)dialog.current.close()}}>
       <div className="sheet">

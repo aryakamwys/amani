@@ -1,4 +1,4 @@
-# Amani Cake
+# Amani Pastry
 
 Run `npm install` then `npm run dev`. Build with `npm run build`.
 
