@@ -141,23 +141,25 @@ footer{padding-bottom:54px;font-size:13px}
 
 .splash{
   position:fixed;inset:0;z-index:100;display:grid;justify-items:center;
-  align-content:center;gap:14px;background:#160e0d;color:#fff2dc;
+  align-content:center;gap:14px;background:rgba(30,12,9,.48);color:#fff9ee;
+  -webkit-backdrop-filter:blur(22px);backdrop-filter:blur(22px);
   transition:opacity .42s ease;animation:reveal .3s 7s forwards;
 }
-.splash svg{overflow:visible;filter:drop-shadow(0 10px 18px #0007)}
-.splash strong{font:400 clamp(32px,5vw,58px)/1.15 "Bodoni Moda",Georgia,serif;letter-spacing:-.045em}
-.splash span{color:#e1baa2;font-size:14px;letter-spacing:.1em}
-.splash.waiting .layer{animation-play-state:paused}
+.splash-brownie{
+  width:clamp(116px,12vw,164px);aspect-ratio:1;
+  background:url("/menu.webp") left top / 200% 200% no-repeat;
+  filter:drop-shadow(0 10px 10px #210b0755);
+  animation:brownieFloat 1.15s ease-in-out infinite;
+}
+.splash span{font-size:16px;font-weight:600;letter-spacing:.04em;text-shadow:0 1px 5px #18090780}
 .splash.leaving{opacity:0;pointer-events:none}
-.splash.playing svg{animation:floatCake 1.2s 1s ease-in-out infinite alternate}
-@keyframes floatCake{to{transform:translateY(-7px) rotate(4deg)}}
-.layer{animation:stack .55s cubic-bezier(.2,.85,.4,1.4) backwards}
-.layer:nth-child(2){animation-delay:.33s}
-.layer:nth-child(3){animation-delay:.66s}
+@keyframes brownieFloat{
+  0%,100%{transform:translateY(0) rotate(-3deg)}
+  50%{transform:translateY(-13px) rotate(4deg)}
+}
 .splash i{display:inline-block;color:inherit;animation:dot .65s infinite alternate}
 .splash i:nth-child(2){animation-delay:.15s}
 .splash i:nth-child(3){animation-delay:.3s}
-@keyframes stack{from{opacity:0;transform:translateY(-36px)}to{opacity:1;transform:none}}
 @keyframes dot{to{transform:translateY(-4px);opacity:.35}}
 @keyframes reveal{to{opacity:0;visibility:hidden}}
 @media(prefers-reduced-motion:reduce){.splash *{animation:none!important}.splash{transition:none}}
