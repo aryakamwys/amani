@@ -1,5 +1,6 @@
 "use client";
 
+import { preload } from "react-dom";
 import { useEffect, useRef, useState } from "react";
 import { ArrowUpRight, Minus, Plus, ShoppingBag, X } from "lucide-react";
 import { useLanguage, Language } from "./pastry";
@@ -19,36 +20,54 @@ function Photo({index}:{index:number}) {
 }
 
 export default function Home(){
+  preload("/menu-v2.webp",{as:"image",fetchPriority:"high"});
   const {en,t} = useLanguage();
+  const [motionOn,setMotionOn] = useState(false);
   const hero = useRef<HTMLElement>(null);
   useEffect(() => {
     const node = hero.current;
     if (!node) return;
     const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
     const menuNode = document.getElementById("menu")!;
+    const desktop = window.matchMedia("(min-width:761px)");
+    const layers = node.querySelectorAll<HTMLElement>(".intro,.showcase span");
+    let height = node.offsetHeight;
+    let last = -1;
     let frame = 0;
     const paint = () => {
       frame = 0;
-      const offset = motion.matches ? 0 : Math.min(node.offsetHeight, Math.max(0, window.scrollY));
-      const progress = offset / Math.max(1,node.offsetHeight);
-      node.style.setProperty("--travel", offset + "px");
-      node.style.setProperty("--blur", Math.min(progress * 21, 12) + "px");
-      menuNode.style.setProperty("--lift", Math.sin(progress * Math.PI) * Math.min(95,node.offsetHeight * .14) + "px");
+      const offset = motion.matches && !motionOn ? 0 : Math.min(height, Math.max(0, window.scrollY));
+      if(offset === last) return;
+      last = offset;
+      const progress = offset / Math.max(1,height);
+      if(desktop.matches){
+        const rates = [-.46,-.21,-.36,-.12];
+        layers.forEach((layer,i)=>{
+          layer.style.translate = "0 " + (offset * rates[i]) + "px";
+        });
+        node.style.setProperty("--travel","0px");
+      } else {
+        layers.forEach(layer=>layer.style.removeProperty("translate"));
+        node.style.setProperty("--travel", offset + "px");
+      }
+      node.style.setProperty("--blur", Math.min(progress * 14, 8) + "px");
+      menuNode.style.setProperty("--lift", -Math.sin(progress * Math.PI) * Math.min(115,height * .18) + "px");
     };
     const schedule = () => {
       if (!frame) frame = requestAnimationFrame(paint);
     };
+    const resize = () => {height=node.offsetHeight;last=-1;schedule()};
     paint();
     window.addEventListener("scroll", schedule, {passive:true});
-    window.addEventListener("resize", schedule);
+    window.addEventListener("resize", resize);
     motion.addEventListener("change", schedule);
     return () => {
       cancelAnimationFrame(frame);
       window.removeEventListener("scroll", schedule);
-      window.removeEventListener("resize", schedule);
+      window.removeEventListener("resize", resize);
       motion.removeEventListener("change", schedule);
     };
-  }, []);
+  }, [motionOn]);
   const dialog = useRef<HTMLDialogElement>(null);
   const [qty,setQty] = useState([0,0,0]);
   useEffect(()=>{
@@ -101,13 +120,14 @@ export default function Home(){
   return <>
 
     <main id="atas">
-      <section className="hero" ref={hero}>
+      <section className={motionOn?"hero motion-on":"hero"} ref={hero}>
         <header>
           <a className="logo" href="#atas">Amani Pastry</a>
           <nav aria-label={t("Navigasi utama","Main navigation")}>
             <a href="#menu">Menu</a>
             <a href="/cara-pesan">{t("Cara pesan","How to order")}</a>
             <Language/>
+            <button className="motion-toggle" aria-pressed={motionOn} onClick={()=>setMotionOn(!motionOn)}>{motionOn?t("Matikan gerak","Motion off"):t("Aktifkan gerak","Motion on")}</button>
             <Button variant="subtle" className="bag" onClick={open} aria-label={t(`Keranjang, ${count} kotak`, `Cart, ${count}`)}>
               <ShoppingBag size={19}/>{count > 0 && count}
             </Button>

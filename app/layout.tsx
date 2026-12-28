@@ -1,5 +1,8 @@
 import type { Metadata } from "next";
 import "./globals.css";
+import { Bodoni_Moda, Plus_Jakarta_Sans } from "next/font/google";
+const jakarta = Plus_Jakarta_Sans({subsets:["latin"],variable:"--jakarta",display:"swap"});
+const bodoni = Bodoni_Moda({subsets:["latin"],weight:"500",variable:"--bodoni",display:"swap"});
 import { PastryProvider, Splash } from "./pastry";
 
 export const metadata: Metadata = {
@@ -8,5 +11,5 @@ export const metadata: Metadata = {
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
-  return <html lang="id"><body><PastryProvider><Splash/>{children}</PastryProvider></body></html>;
+  return <html lang="id" className={`${jakarta.variable} ${bodoni.variable}`}><body><PastryProvider><Splash/>{children}</PastryProvider></body></html>;
 }

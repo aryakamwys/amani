@@ -1,6 +1,5 @@
-@import url('https://fonts.googleapis.com/css2?family=Bodoni+Moda:wght@400;500&family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,700&display=swap');
 
-:root{--paper:#faf6ed;--ink:#38201b;--wine:#832d37;--rule:#38201b35;--font:'Plus Jakarta Sans',Arial,sans-serif}
+:root{--paper:#faf6ed;--ink:#38201b;--wine:#832d37;--rule:#38201b35;--font:var(--jakarta),Arial,sans-serif}
 *{box-sizing:border-box}
 body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 var(--font)}
 body:has(dialog[open]){overflow:hidden}
@@ -115,7 +114,7 @@ footer{padding-bottom:54px;font-size:13px}
 .description h3{font-size:clamp(28px,3vw,44px)}
 .description p{margin:12px 0 8px;max-width:41ch}
 .description .line{max-width:250px}
-.cutout{grid-row:1;grid-column:3/5;width:76%;justify-self:center;aspect-ratio:1;background:url(/menu.webp) 0 0/200% 200% no-repeat;pointer-events:none}
+.cutout{grid-row:1;grid-column:3/5;width:76%;justify-self:center;aspect-ratio:1;background:url(/menu-v2.webp) 0 0/200% 200% no-repeat;pointer-events:none}
 .flavours article:nth-child(2) .description{grid-column:2/4;justify-self:center}
 .flavour-1{grid-column:1;width:100%;background-position:100% 0}
 .bites{grid-column:4;width:100%;background-position:0 100%}
@@ -142,14 +141,14 @@ footer{padding-bottom:54px;font-size:13px}
 .splash{
   position:fixed;inset:0;z-index:100;display:grid;justify-items:center;
   align-content:center;gap:14px;background:rgba(30,12,9,.48);color:#fff9ee;
-  -webkit-backdrop-filter:blur(22px);backdrop-filter:blur(22px);
-  transition:opacity .2s ease;animation:reveal .2s .8s forwards;
+  -webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);
+  pointer-events:none;animation:reveal .06s .04s forwards;
 }
 .splash-brownie{
   width:min(clamp(200px,54vw,300px),55svh);aspect-ratio:1;
-  background:url("/menu.webp") left top / 200% 200% no-repeat;
+  background:url("/menu-v2.webp") left top / 200% 200% no-repeat;
   filter:drop-shadow(0 10px 10px #210b0755);
-  animation:brownieFloat 1.15s ease-in-out infinite;
+  animation:none;
 }
 .splash span{font-size:clamp(24px,5vw,34px);font-weight:700;letter-spacing:.04em;text-shadow:0 1px 5px #18090780}
 .splash.leaving{opacity:0;pointer-events:none}
@@ -157,7 +156,7 @@ footer{padding-bottom:54px;font-size:13px}
   0%,100%{transform:translateY(0) rotate(-3deg)}
   50%{transform:translateY(-13px) rotate(4deg)}
 }
-.splash i{display:inline-block;width:.32em;color:inherit;font-style:normal;animation:loadingDots 1s steps(1,end) infinite}
+.splash i{display:inline-block;width:.32em;color:inherit;font-style:normal;animation:loadingDots .1s steps(1,end) 1}
 .splash i:nth-child(2){animation-name:loadingSecond}
 .splash i:nth-child(3){animation-name:loadingThird}
 @keyframes loadingDots{0%{opacity:0}15%{opacity:1}}
@@ -176,7 +175,7 @@ footer{padding-bottom:54px;font-size:13px}
 }
 .hero::before{content:"";position:absolute;inset:1.6vw;border:1px solid #fff3d933;pointer-events:none}
 header{position:relative;z-index:2;padding:0 4vw;height:clamp(82px,8vw,130px)}
-header .logo,.intro h1{font-family:"Bodoni Moda","Times New Roman",serif;text-transform:uppercase;color:inherit;font-weight:500;letter-spacing:-.055em}
+header .logo,.intro h1{font-family:var(--bodoni),"Times New Roman",serif;text-transform:uppercase;color:inherit;font-weight:500;letter-spacing:-.055em}
 header .logo{font-size:clamp(20px,1.9vw,36px)}
 nav{gap:clamp(12px,2vw,40px);font-size:clamp(13px,.95vw,18px)}
 nav a{padding:6px 1.7em;border:1px solid #fff3d980;border-radius:50px}
@@ -186,7 +185,7 @@ nav a:hover,.bag:hover{color:inherit;background:#ffffff18;text-decoration:none}
 .intro h1{font-size:min(8vw,15svh);line-height:1.1}
 .intro p{color:inherit;max-width:46ch;margin:1em auto;font-size:clamp(14px,1.1vw,21px);line-height:1.5}
 .showcase{position:absolute;inset:49% -3% 0;display:flex;justify-content:center;gap:2%;align-items:flex-start}
-.showcase span{width:min(32%,60svh);aspect-ratio:1;background:url(/menu.webp) 0 0/200% 200% no-repeat;filter:drop-shadow(0 15px 12px #39060250);transform:translateY(calc(var(--travel) * -.13)) rotate(-9deg)}
+.showcase span{width:min(32%,60svh);aspect-ratio:1;background:url(/menu-v2.webp) 0 0/200% 200% no-repeat;filter:drop-shadow(0 15px 12px #39060250);transform:translateY(calc(var(--travel) * -.13)) rotate(-9deg)}
 .showcase span:nth-child(2){background-position:100% 0;transform:translateY(calc(var(--travel) * -.24)) rotate(5deg)}
 .showcase span:last-child{background-position:100% 100%;transform:translateY(calc(var(--travel) * -.09)) rotate(10deg)}
 @media(max-width:760px){
@@ -223,7 +222,7 @@ nav a:hover,.bag:hover{color:inherit;background:#ffffff18;text-decoration:none}
 }
 @media(prefers-reduced-motion:no-preference){
   .hero{filter:blur(var(--blur,0px))}
-  #menu{transform:translateY(calc(-1 * var(--lift,0px)))}
+
   .guide li{animation:appear .5s ease-out backwards}
   .guide li:nth-child(2){animation-delay:.1s}
   .guide li:nth-child(3){animation-delay:.2s}
@@ -232,7 +231,7 @@ nav a:hover,.bag:hover{color:inherit;background:#ffffff18;text-decoration:none}
 }
 
 .guide{min-height:100svh;text-align:center;background:#fbf8e9;padding-bottom:calc(72px + env(safe-area-inset-bottom))}
-.guide h1{font:500 clamp(48px,7vw,102px)/1.1 "Bodoni Moda",Georgia,serif;margin:clamp(38px,5vw,82px) 0;color:#922423}
+.guide h1{font:500 clamp(48px,7vw,102px)/1.1 var(--bodoni),Georgia,serif;margin:clamp(38px,5vw,82px) 0;color:#922423}
 .guide ol{list-style:none;max-width:1050px;padding:0 5%;margin:0 auto 48px;box-sizing:content-box}
 .guide li{display:flex;align-items:center;justify-content:space-between;position:relative;text-align:left;gap:6%}
 .guide li+li{margin-top:86px}
@@ -298,4 +297,18 @@ nav a:hover,.bag:hover{color:inherit;background:#ffffff18;text-decoration:none}
   .hero nav a{padding:4px 8px;font-size:12px}
   .item{grid-template-columns:minmax(0,1fr) auto}
   .item .photo{display:none}
+}
+
+#menu{transform:translate3d(0,var(--lift,0px),0)}
+.motion-toggle{display:none}
+.hero.motion-on{position:sticky;top:0;z-index:0;filter:blur(var(--blur,0px))}
+@media(min-width:761px){
+  .hero .intro,.hero .showcase span{will-change:translate}
+  .hero .intro{transform:none}
+  .hero .showcase span{transform:rotate(-9deg)}
+  .hero .showcase span:nth-child(2){transform:rotate(5deg)}
+  .hero .showcase span:last-child{transform:rotate(10deg)}
+}
+@media(min-width:761px) and (prefers-reduced-motion:reduce){
+  .motion-toggle{display:block;font-size:12px;text-decoration:underline}
 }

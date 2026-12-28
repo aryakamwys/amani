@@ -23,15 +23,7 @@ export function Language(){
   </button>
 }
 export function Splash(){
-  const [phase,setPhase] = useState("waiting");
-  useEffect(()=>{
-    setPhase("playing");
-    const exit = window.setTimeout(()=>setPhase("leaving"),800);
-    const remove = window.setTimeout(()=>setPhase("done"),1000);
-    return ()=>{ window.clearTimeout(exit); window.clearTimeout(remove); };
-  },[]);
-  if(phase==="done") return null;
-  return <div className={"splash "+phase} role="status">
+  return <div className="splash" role="status">
     <div className="splash-brownie" aria-hidden="true"/>
     <span>Loading<i>.</i><i>.</i><i>.</i></span>
   </div>
