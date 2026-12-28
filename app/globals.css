@@ -139,14 +139,16 @@ footer{padding-bottom:54px;font-size:13px}
   .flavours article:nth-child(2){min-height:57vw}
 }
 
-.splash{position:fixed;inset:0;display:grid;place-items:center;z-index:20;background:#fbf8e9;color:var(--wine);pointer-events:none;animation:reveal .35s .9s forwards}
-.splash svg{animation:bake .9s ease-in-out both}
-@keyframes bake{
-  0%{opacity:0;transform:translateY(10px) scale(.75)}
-  40%{opacity:1;transform:translateY(-5px) rotate(-7deg)}
-  75%{transform:translateY(1px) rotate(3deg)}
-  100%{transform:none}
-}
+.splash{position:fixed;inset:0;display:grid;justify-items:center;align-content:center;gap:8px;z-index:20;background:#fbf8e9;color:var(--wine);pointer-events:none;animation:reveal .35s 1.65s forwards;font-weight:700}
+.splash svg{overflow:visible}
+.layer{animation:stack .55s cubic-bezier(.2,.85,.4,1.4) backwards}
+.layer:nth-child(2){animation-delay:.33s}
+.layer:nth-child(3){animation-delay:.66s}
+.splash i{display:inline-block;color:inherit;animation:dot .65s infinite alternate}
+.splash i:nth-child(2){animation-delay:.15s}
+.splash i:nth-child(3){animation-delay:.3s}
+@keyframes stack{from{opacity:0;transform:translateY(-36px)}to{opacity:1;transform:none}}
+@keyframes dot{to{transform:translateY(-4px);opacity:.35}}
 @keyframes reveal{to{opacity:0;visibility:hidden}}
 @media(prefers-reduced-motion:reduce){.splash{display:none}}
 
@@ -187,8 +189,41 @@ nav a:hover,.bag:hover{color:inherit;background:#ffffff18;text-decoration:none}
   .showcase span{width:min(34%,300px)}
   .showcase span:nth-child(2){z-index:1;width:min(39%,330px)}
 }
-@media(max-width:365px){nav a:nth-child(2){display:none}}
+
 @media(prefers-reduced-motion:no-preference){
   html{scroll-behavior:smooth}
   .hero{position:sticky;top:0;z-index:0}
+}
+
+.language{min-height:44px;font-size:13px;white-space:nowrap}
+.language b{font-weight:400}
+.language .active{font-weight:800;text-decoration:underline;text-underline-offset:4px}
+.guideLink,.guide header{background:#ae1d1b;color:#fff3d9}
+.guideLink{position:relative;text-align:center;padding:80px 0;font-size:26px;font-weight:700}
+.guideLink a:hover{color:white}
+.guide{text-align:center;padding-bottom:64px;background:#fbf8e9;min-height:100svh}
+.guide h1{font:500 clamp(44px,6vw,76px)/1.1 "Bodoni Moda",serif;color:var(--wine);margin:52px 0 30px}
+.guide ol{list-style:none;max-width:680px;padding:0 6%;margin:0 auto 32px;box-sizing:content-box}
+.guide li{display:flex;align-items:center;text-align:left;gap:24px;padding:22px 0;border-bottom:1px dashed #ae1d1b44}
+.guide li div{position:relative;display:grid;place-items:center;background:#f6cfc1;color:var(--wine);border-radius:50% 46% 51% 43%;width:76px;height:76px;flex:none;transform:rotate(-6deg)}
+.guide li:nth-child(even) div{background:#f6e3aa;transform:rotate(6deg)}
+.guide li b{position:absolute;right:-4px;top:-3px;background:var(--wine);color:white;font-size:13px;border-radius:50%;width:24px;text-align:center;line-height:24px}
+.guide h2{font-size:23px}
+.guide p{margin:6px 0 0;font-size:15px}
+@media(max-width:600px){
+  .hero header{flex-direction:column;height:auto;padding:22px 14px 0}
+  .hero header .logo{font-size:22px}
+  .hero nav{gap:clamp(6px,3vw,16px)}
+  .hero .intro{top:26%}
+  .guide li{gap:16px}
+  .guide li div{width:56px;height:56px}
+}
+@media(prefers-reduced-motion:no-preference){
+  .hero{filter:blur(var(--blur,0px))}
+  #menu{transform:translateY(calc(-1 * var(--lift,0px)))}
+  .guide li{animation:appear .5s ease-out backwards}
+  .guide li:nth-child(2){animation-delay:.1s}
+  .guide li:nth-child(3){animation-delay:.2s}
+  .guide li:nth-child(4){animation-delay:.3s}
+  @keyframes appear{from{opacity:0;transform:translateY(22px)}}
 }
