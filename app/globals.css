@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Bodoni+Moda:wght@400;500&family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,700&display=swap');
 
 :root{--paper:#faf6ed;--ink:#38201b;--wine:#832d37;--rule:#38201b35;--font:'Plus Jakarta Sans',Arial,sans-serif}
 *{box-sizing:border-box}
@@ -11,25 +11,25 @@ a:hover,summary:hover,.button-variant-subtle:hover{color:var(--wine);text-decora
 header,footer,.line,.item,nav,.button,.cta,.step{display:flex;align-items:center}
 header,footer,.line{justify-content:space-between}
 header,footer{padding:0 5vw;height:90px;font-size:15px}
-header{background:#fffcf6;height:84px;padding:0 7vw}
-nav{gap:clamp(18px,2.6vw,50px);font-weight:600;font-size:14px}
+
+
 .logo{font:800 clamp(22px,2vw,34px)/1.2 var(--font);letter-spacing:-.06em;color:var(--ink)}
-.bag{border:1.7px solid #bf622d;border-radius:99px;padding:0 21px;color:#99451f}
-.bag:hover{background:#fae8dc;text-decoration:none}
+
+
 .logo:hover{text-decoration:none}
 .button,.cta{gap:9px;justify-content:center;min-height:44px;font-weight:500}
 .button-variant-primary,.cta{background:var(--wine);color:white;padding:15px 24px;border-radius:3px}
 .cta{display:inline-flex;gap:28px}
 .button-variant-primary:hover,.cta:hover{background:var(--ink);color:white;text-decoration:none}
-.hero{display:grid;grid-template-columns:46% 54%;background:#f2dfd6}
-.intro{padding:6vw 4vw 6vw 6vw;align-self:center}
+
+
 h1,h2,h3{font:700 4vw/1.12 var(--font);letter-spacing:-.045em;margin:0}
-h1{font-size:6.65vw;line-height:1.1}
+
 i{color:var(--wine)}
 p{line-height:1.65;color:#624941}
-.intro p{max-width:370px;margin:30px 0;font-size:clamp(16px,1.25vw,20px)}
+
 .photo{background-image:url(/brownies.webp);background-size:202% 202%;aspect-ratio:1}
-.hero .photo{aspect-ratio:auto;min-height:46vw;background-size:202% auto;background-position:0 0}
+
 .p1{background-position:100% 0}
 .p2{background-position:0 100%}
 .p3{background-position:100% 100%}
@@ -69,21 +69,21 @@ label{display:block;font-size:14px;margin-top:18px}
 input,select,textarea{display:block;width:100%;font-size:16px;background:#fffdf9;border:1px solid #aa9689;border-radius:3px;padding:12px;margin:6px 0}
 form>.button{margin-top:24px;width:100%}
 @media(max-width:1000px){
-.hero .photo{background-size:auto 202%;background-position:12% 0}
+
 }
 @media(max-width:760px){
-header{height:72px;font-size:14px}
-header{padding:0 4vw}
+
+
 .logo{font-size:clamp(17px,4.6vw,22px)}
-nav{font-size:13px;gap:3vw}
-nav a:first-child,.bag span{display:none}
-.bag{padding:0 10px;gap:4px}
-@media(max-width:380px){nav a[href="#info"]{display:none}}
-.hero,#info{grid-template-columns:1fr}
-.intro{padding:40px 6vw}
-h1{font-size:14vw}
-.intro p{margin:20px 0;max-width:36ch}
-.hero .photo{aspect-ratio:1.32;background-size:202% auto;background-position:0 5%}
+
+
+
+
+#info{grid-template-columns:1fr}
+
+
+
+
 #menu,#info{padding:54px 6vw}
 
 #info{gap:30px}
@@ -106,9 +106,9 @@ footer{padding-bottom:54px;font-size:13px}
 }
 #menu::before{bottom:calc(100% - 1px)}
 #menu::after{top:calc(100% - 1px);transform:scaleY(-1)}
-#menu-title,.portion{text-align:center}
+#menu-title{text-align:center;margin-bottom:32px}
 #menu-title{font-size:clamp(35px,4.4vw,68px);line-height:1.03}
-.portion{margin:16px 0 32px;font-size:15px}
+
 .flavours{max-width:1140px;margin:auto}
 .flavours article{display:grid;grid-template-columns:repeat(4,1fr);align-items:center}
 .description{grid-column:1/3;grid-row:1;padding:16px 6%;max-width:480px}
@@ -150,12 +150,45 @@ footer{padding-bottom:54px;font-size:13px}
 @keyframes reveal{to{opacity:0;visibility:hidden}}
 @media(prefers-reduced-motion:reduce){.splash{display:none}}
 
-/* Keep the menu's scalloped edge above the pinned introduction. */
+
 #info{position:relative;z-index:0}
-@media (prefers-reduced-motion:no-preference){
+.hero{
+  --travel:0px;
+  position:relative;isolation:isolate;overflow:hidden;
+  background:#ae1d1b;color:#fff3d9;
+  height:clamp(540px,51vw,100svh);min-height:520px;
+}
+.hero::before{content:"";position:absolute;inset:1.6vw;border:1px solid #fff3d933;pointer-events:none}
+header{position:relative;z-index:2;padding:0 4vw;height:clamp(82px,8vw,130px)}
+header .logo,.intro h1{font-family:"Bodoni Moda","Times New Roman",serif;text-transform:uppercase;color:inherit;font-weight:500;letter-spacing:-.055em}
+header .logo{font-size:clamp(20px,1.9vw,36px)}
+nav{gap:clamp(12px,2vw,40px);font-size:clamp(13px,.95vw,18px)}
+nav a{padding:6px 1.7em;border:1px solid #fff3d980;border-radius:50px}
+nav a:hover,.bag:hover{color:inherit;background:#ffffff18;text-decoration:none}
+.bag{min-width:40px;border-radius:24px}
+.intro{position:absolute;top:25%;width:100%;text-align:center;transform:translateY(calc(var(--travel) * -.32))}
+.intro h1{font-size:min(8vw,15svh);line-height:1.1}
+.intro p{color:inherit;max-width:46ch;margin:1em auto;font-size:clamp(14px,1.1vw,21px);line-height:1.5}
+.showcase{position:absolute;inset:49% -3% 0;display:flex;justify-content:center;gap:2%;align-items:flex-start}
+.showcase span{width:min(32%,60svh);aspect-ratio:1;background:url(/menu.webp) 0 0/200% 200% no-repeat;filter:drop-shadow(0 15px 12px #39060250);transform:translateY(calc(var(--travel) * -.13)) rotate(-9deg)}
+.showcase span:nth-child(2){background-position:100% 0;transform:translateY(calc(var(--travel) * -.24)) rotate(5deg)}
+.showcase span:last-child{background-position:100% 100%;transform:translateY(calc(var(--travel) * -.09)) rotate(10deg)}
+@media(max-width:760px){
+  .hero{height:clamp(510px,76svh,680px);min-height:0}
+  .hero::before{inset:10px}
+  header{padding:0 6vw}
+  nav{gap:8px;font-size:12px}
+  nav a{padding:6px 10px}
+  header .logo{font-size:4.5vw}
+  .intro{top:24%}
+  .intro h1{font-size:11vw}
+  .intro p{width:78%;font-size:14px}
+  .showcase{inset:auto -24% 4%;gap:0}
+  .showcase span{width:min(34%,300px)}
+  .showcase span:nth-child(2){z-index:1;width:min(39%,330px)}
+}
+@media(max-width:365px){nav a:nth-child(2){display:none}}
+@media(prefers-reduced-motion:no-preference){
   html{scroll-behavior:smooth}
-  .hero{position:sticky;top:0;top:min(0px,100svh - 46vw);z-index:0}
-  @media(max-width:760px){
-    .hero{top:0;top:min(0px,100svh - 76vw - 440px)}
-  }
+  .hero{position:sticky;top:0;z-index:0}
 }

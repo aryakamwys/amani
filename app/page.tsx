@@ -1,7 +1,7 @@
 "use client";
 
-import { useRef, useState } from "react";
-import { ArrowDown, ArrowUpRight, CakeSlice, Minus, Plus, ShoppingBag, X } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
+import { ArrowUpRight, CakeSlice, Minus, Plus, ShoppingBag, X } from "lucide-react";
 import { Button, InputField } from "./ui";
 
 const menu = [
@@ -18,6 +18,31 @@ function Photo({index}:{index:number}) {
 }
 
 export default function Home(){
+  const hero = useRef<HTMLElement>(null);
+  useEffect(() => {
+    const node = hero.current;
+    if (!node) return;
+    const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    let frame = 0;
+    const paint = () => {
+      frame = 0;
+      const offset = motion.matches ? 0 : Math.min(node.offsetHeight, Math.max(0, window.scrollY));
+      node.style.setProperty("--travel", offset + "px");
+    };
+    const schedule = () => {
+      if (!frame) frame = requestAnimationFrame(paint);
+    };
+    paint();
+    window.addEventListener("scroll", schedule, {passive:true});
+    window.addEventListener("resize", schedule);
+    motion.addEventListener("change", schedule);
+    return () => {
+      cancelAnimationFrame(frame);
+      window.removeEventListener("scroll", schedule);
+      window.removeEventListener("resize", schedule);
+      motion.removeEventListener("change", schedule);
+    };
+  }, []);
   const dialog = useRef<HTMLDialogElement>(null);
   const [qty,setQty] = useState([0,0,0]);
   const [delivery,setDelivery] = useState(false);
@@ -41,7 +66,7 @@ export default function Home(){
     const field = (key:string)=>String(data.get(key)??"").trim();
     const text = [
       "Halo Amani Pastry, saya mau pesan", "",
-      ...menu.flatMap((p,i)=>qty[i] ? [qty[i]+" × "+p.name+" (8 potong/kotak) — "+money(qty[i]*p.price)] : []),
+      ...menu.flatMap((p,i)=>qty[i] ? [qty[i]+" × "+p.name+" — "+money(qty[i]*p.price)] : []),
       "", "Total brownies: "+money(total), "Nama: "+field("nama"), "WhatsApp: "+field("hp"),
       delivery ? "Diantar ke: "+field("alamat") : "Ambil sendiri",
       field("catatan") && "Catatan: "+field("catatan"),
@@ -53,29 +78,29 @@ export default function Home(){
   const open = ()=>dialog.current?.showModal();
   return <>
     <div className="splash" aria-hidden="true"><CakeSlice size={80} strokeWidth={1.45} fill="#f4c9b8"/></div>
-    <header id="atas">
-      <a className="logo" href="#atas">Amani Pastry</a>
-      <nav aria-label="Navigasi utama">
-        <a href="#home">Beranda</a>
-        <a href="#menu">Menu</a>
-        <a href="#info">Cara pesan</a>
-        <Button variant="subtle" className="bag" onClick={open} aria-label={`Keranjang, ${count} kotak`}>
-          <ShoppingBag size={17}/><span>Keranjang</span> ({count})
-        </Button>
-      </nav>
-    </header>
-    <main id="home">
-      <section className="hero">
+    <main id="atas">
+      <section className="hero" ref={hero}>
+        <header>
+          <a className="logo" href="#atas">Amani Pastry</a>
+          <nav aria-label="Navigasi utama">
+            <a href="#menu">Menu</a>
+            <a href="#info">Cara pesan</a>
+            <Button variant="subtle" className="bag" onClick={open} aria-label={`Keranjang, ${count} kotak`}>
+              <ShoppingBag size={19}/>{count > 0 && count}
+            </Button>
+          </nav>
+        </header>
         <div className="intro">
-          <h1>Brownies<br/><i>rumahan.</i></h1>
-          <p>Cokelat pekat, tengahnya lembut, pinggirnya renyah. Pilih satu dari tiga rasa, atau bawa pulang semuanya.</p>
-          <a className="cta" href="#menu">Pilih brownies <ArrowDown size={18}/></a>
+          <h1>Amani Pastry</h1>
+          <p>Brownies rumahan dengan cokelat pekat, bagian tengah yang lembut, dan pinggiran renyah.</p>
         </div>
-        <Photo index={0}/>
+        <a className="showcase" href="#menu" aria-label="Pilih brownies dari menu">
+          <span/><span/><span/>
+        </a>
       </section>
       <section id="menu" aria-labelledby="menu-title">
         <h2 id="menu-title">Tiga rasa brownies<br/>dari dapur Amani</h2>
-        <p className="portion">8 potong per kotak</p>
+
         <div className="flavours">
           {menu.map((p,i)=>
             <article key={p.name}>
