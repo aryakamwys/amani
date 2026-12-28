@@ -146,21 +146,23 @@ footer{padding-bottom:54px;font-size:13px}
   transition:opacity .42s ease;animation:reveal .3s 7s forwards;
 }
 .splash-brownie{
-  width:clamp(116px,12vw,164px);aspect-ratio:1;
+  width:min(clamp(200px,54vw,300px),55svh);aspect-ratio:1;
   background:url("/menu.webp") left top / 200% 200% no-repeat;
   filter:drop-shadow(0 10px 10px #210b0755);
   animation:brownieFloat 1.15s ease-in-out infinite;
 }
-.splash span{font-size:16px;font-weight:600;letter-spacing:.04em;text-shadow:0 1px 5px #18090780}
+.splash span{font-size:clamp(24px,5vw,34px);font-weight:700;letter-spacing:.04em;text-shadow:0 1px 5px #18090780}
 .splash.leaving{opacity:0;pointer-events:none}
 @keyframes brownieFloat{
   0%,100%{transform:translateY(0) rotate(-3deg)}
   50%{transform:translateY(-13px) rotate(4deg)}
 }
-.splash i{display:inline-block;color:inherit;animation:dot .65s infinite alternate}
-.splash i:nth-child(2){animation-delay:.15s}
-.splash i:nth-child(3){animation-delay:.3s}
-@keyframes dot{to{transform:translateY(-4px);opacity:.35}}
+.splash i{display:inline-block;width:.32em;color:inherit;font-style:normal;animation:loadingDots 1.12s steps(1,end) infinite}
+.splash i:nth-child(2){animation-name:loadingSecond}
+.splash i:nth-child(3){animation-name:loadingThird}
+@keyframes loadingDots{0%{opacity:0}15%{opacity:1}}
+@keyframes loadingSecond{0%{opacity:0}42%{opacity:1}}
+@keyframes loadingThird{0%{opacity:0}69%{opacity:1}}
 @keyframes reveal{to{opacity:0;visibility:hidden}}
 @media(prefers-reduced-motion:reduce){.splash *{animation:none!important}.splash{transition:none}}
 
