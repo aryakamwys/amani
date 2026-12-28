@@ -316,3 +316,37 @@ nav a:hover,.bag:hover{color:inherit;background:#ffffff18;text-decoration:none}
 
 .down-trail{display:none}
 .guideLink a{display:inline-flex;align-items:center;gap:16px}
+
+/* Brownies frame each illustrated step, clear of the reading column. */
+.guide{overflow-x:clip}
+.guide li{isolation:isolate}
+.guide li::before,.guide li::after{
+  content:"";position:absolute;pointer-events:none;z-index:-1;
+  width:clamp(46px,5.8vw,92px);aspect-ratio:1;
+  background:url(/menu-v2.webp) 0 0 / 200% 200% no-repeat;
+  opacity:.26;--tilt:-22deg;transform:rotate(var(--tilt));
+  right:calc(100% + clamp(0px,calc(18vw - 220px),105px));top:10%;
+}
+.guide li::after{
+  right:auto;left:calc(100% + clamp(0px,calc(18vw - 220px),105px));
+  top:70%;background-position:100% 100%;--tilt:24deg;
+  width:clamp(38px,4.4vw,70px);
+}
+.guide li:nth-child(even)::before{top:62%;background-position:100% 0;--tilt:18deg}
+.guide li:nth-child(even)::after{top:4%;background-position:0 100%;--tilt:-18deg}
+@media(max-width:760px){
+  .guide li::before,.guide li:nth-child(even)::after{width:clamp(32px,10vw,52px);top:6%}
+  .guide li::after,.guide li:nth-child(even)::before{width:clamp(34px,11vw,58px);top:calc(100% + 36px)}
+  .guide li::before{right:auto;left:0}
+  .guide li::after{left:auto;right:0}
+  .guide li:last-child::before{top:34%}
+}
+@media(prefers-reduced-motion:no-preference){
+  .guide li::before,.guide li::after{animation:pastryDrift 4s ease-in-out infinite alternate}
+  .guide li::after{animation-duration:5s;animation-delay:-3s}
+  .guide li:nth-child(even)::before{animation-delay:-2s}
+}
+@keyframes pastryDrift{
+  from{transform:translateY(-4px) rotate(var(--tilt))}
+  to{transform:translateY(5px) rotate(calc(var(--tilt) + 9deg))}
+}
