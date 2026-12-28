@@ -6,18 +6,22 @@ import { ArrowUpRight, Minus, Plus, ShoppingBag, X } from "lucide-react";
 import { useLanguage, Language } from "./pastry";
 import { Button, InputField } from "./ui";
 
-const menu = [
-  {name:"Classic Choco", price:38000, desc:"Kulit tipis yang retak saat digigit, dengan bagian tengah yang lembap dan pekat."},
-  {name:"Choco Cheese", price:45000, desc:"Keju krim yang sedikit asin berpadu dengan adonan cokelat dalam motif marmer."},
-  {name:"Almond Hug", price:48000, desc:"Irisan almond panggang menambah renyah di setiap gigitan brownies cokelat."}
-];
+import {art,initial,localKey,theme,today,valid,type Catalog} from "./catalog";
+
+async function loadCatalog(){
+  const r=await fetch("/api/catalog",{cache:"no-store"});
+  if(!r.ok) throw Error();
+  let data=await r.json();
+  if(data.local){
+    data=initial;
+    try{const local=JSON.parse(localStorage.getItem(localKey)||"null"); if(valid(local))data=local}catch{}
+  }
+  if(!valid(data))throw Error();
+  return data as Catalog;
+}
 const money = (n:number) => "Rp" + n.toLocaleString("id-ID");
 const shop = (process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || "").replace(/[+()\s-]/g,"").replace(/^0/,"62");
 const recipient = /^[1-9]\d{7,14}$/.test(shop) ? shop : "";
-
-function Photo({index}:{index:number}) {
-  return <div className={"photo p"+index} role="img" aria-label={index ? menu[index-1].name : "Tumpukan brownies cokelat dengan lapisan atas yang renyah"}/>;
-}
 
 export default function Home(){
   preload("/menu-v2.webp",{as:"image",fetchPriority:"high"});
@@ -65,30 +69,51 @@ export default function Home(){
     };
   }, []);
   const dialog = useRef<HTMLDialogElement>(null);
-  const [qty,setQty] = useState([0,0,0]);
+  const [catalog,setCatalog]=useState(initial);
+  const [status,setStatus]=useState("loading");
+  const [date,setDate]=useState("");
+  const [basket,setBasket]=useState<Record<string,number>>({});
+  const menu=catalog.products.filter(p=>p.active);
+  const event=theme(catalog.events,date);
+  const qty=menu.map(p=>Number.isSafeInteger(basket[p.id])?Math.max(0,basket[p.id]):0);
   useEffect(()=>{
-    try {
-      const saved = JSON.parse(sessionStorage.getItem("amani-cart") || "null");
-      if(Array.isArray(saved) && saved.length===menu.length && saved.every(n=>Number.isSafeInteger(n)&&n>=0)) setQty(saved);
-    } catch {}
+    let live=true;
+    try{setBasket(JSON.parse(sessionStorage.getItem("amani-basket")||"{}")||{})}catch{}
+    const update=()=>{
+      setDate(today());
+      loadCatalog().then(data=>{if(live){setCatalog(data);setStatus("ready")}}).catch(()=>{if(live)setStatus("offline")});
+    };
+    update();
+    const clock=setInterval(()=>setDate(today()),30000);
+    window.addEventListener("focus",update);
+    return ()=>{live=false;clearInterval(clock);window.removeEventListener("focus",update)};
   },[]);
   const [delivery,setDelivery] = useState(false);
   const count = qty.reduce((a,b)=>a+b,0);
   const total = menu.reduce((s,p,i)=>s+p.price*qty[i],0);
   function change(i:number,d:number){
-    const next = qty.map((n,j)=>i===j ? Math.max(0,n+d) : n);
-    setQty(next);
-    try {sessionStorage.setItem("amani-cart", JSON.stringify(next))} catch {}
+    const next={...basket,[menu[i].id]:Math.max(0,qty[i]+d)};
+    setBasket(next);
+    try {sessionStorage.setItem("amani-basket", JSON.stringify(next))} catch {}
   }
   function quantity(i:number){
     const name = menu[i].name;
+    if(status==="offline"||status==="loading")return <small>{status==="loading"?"…":t("Tidak tersedia","Unavailable")}</small>;
     return qty[i] ? <div className="step">
       <Button size="small" variant="subtle" aria-label={t("Kurangi ","Remove ")+name} onClick={()=>change(i,-1)}><Minus size={15}/></Button>
       <output>{qty[i]}</output>
       <Button size="small" variant="subtle" aria-label={t("Tambah ","Add ")+name} onClick={()=>change(i,1)}><Plus size={15}/></Button>
     </div> : <Button variant="subtle" onClick={()=>change(i,1)} aria-label={t("Tambah ","Add ")+name}>{t("Tambah ","Add ")}<Plus size={16}/></Button>;
   }
-  function order(form:HTMLFormElement){
+  async function order(form:HTMLFormElement){
+    setStatus("checking");
+    try{
+      const fresh=await loadCatalog();
+      if(JSON.stringify(fresh.products)!==JSON.stringify(catalog.products)){
+        setCatalog(fresh);setStatus("changed");return;
+      }
+      setStatus("ready");
+    }catch{setStatus("offline");return}
     const data = new FormData(form);
     const field = (key:string)=>String(data.get(key)??"").trim();
     const items = menu.filter((_,i)=>qty[i]>0);
@@ -118,7 +143,7 @@ export default function Home(){
   return <>
 
     <main id="atas">
-      <section className="hero" ref={hero}>
+      <section className="hero" ref={hero} style={{backgroundColor:event?.color}}>
         <header>
           <a className="logo" href="#atas">Amani Pastry</a>
           <nav aria-label={t("Navigasi utama","Main navigation")}>
@@ -132,25 +157,27 @@ export default function Home(){
         </header>
         <div className="intro">
           <h1>Amani Pastry</h1>
-          <p>{t("Brownies rumahan dengan cokelat pekat, bagian tengah yang lembut, dan pinggiran renyah.","Homemade brownies with rich chocolate, soft centres and crisp edges.")}</p>
+          {event && <div className="season">{en?event.english:event.name}</div>}
+          {!event && <p>{t("Brownies rumahan dengan cokelat pekat, bagian tengah yang lembut, dan pinggiran renyah.","Homemade brownies with rich chocolate, soft centres and crisp edges.")}</p>}
         </div>
         <a className="showcase" href="#menu" aria-label={t("Pilih brownies dari menu","Choose brownies from the menu")}>
           <span/><span/><span/>
         </a>
       </section>
       <section id="menu" aria-labelledby="menu-title">
-        <h2 id="menu-title">{t("Tiga rasa brownies","Three brownie flavours")}<br/>{t("dari dapur Amani","from Amani’s kitchen")}</h2>
+        <h2 id="menu-title">{t("Pilihan brownies","Brownie selection")}<br/>{t("dari dapur Amani","from Amani’s kitchen")}</h2>
 
-        <div className="flavours">
+        {!menu.length&&<p style={{textAlign:"center"}}>{status==="offline"?t("Menu belum tersedia. Muat ulang halaman.","Menu unavailable. Reload this page."):t("Menu sedang disiapkan.","Our menu is being prepared.")}</p>}
+        <div className="flavours" aria-busy={status==="loading"}>
           {menu.map((p,i)=>
-            <article key={p.name}>
+            <article key={p.id}>
               <div className="description">
                 <h3>{p.name}</h3>
-                <p>{en ? ["A delicate crackly crust with a rich, fudgy centre.","Lightly salted cream cheese swirled through dark chocolate.","Toasted almond slices add crunch to every bite."][i] : p.desc}</p>
+                <p>{en && p.english ? p.english : p.desc}</p>
                 <div className="line"><strong>{money(p.price)}</strong>{quantity(i)}</div>
               </div>
-              <div className={"cutout flavour-"+i} role="img" aria-label={p.name}/>
-              {i===1 && <div className="cutout bites" aria-hidden="true"/>}
+              <div style={art(p.image)} className={"cutout flavour-"+(i===1?1:i%2===0&&i>0?2:0)} role="img" aria-label={p.name}/>
+              {i===1 && <div className="cutout bites" style={p.image==="1"?undefined:art(p.image)} aria-hidden="true"/>}
             </article>
           )}
         </div>
@@ -164,14 +191,16 @@ export default function Home(){
         <div className="line"><h2 id="title">{t("Keranjang","Cart")}</h2><Button variant="subtle" aria-label={t("Tutup","Close")} onClick={()=>dialog.current?.close()}><X/></Button></div>
         {!count ? <><p>{t("Belum ada brownies di keranjang.","Your cart is empty.")}</p><a className="cta" href="#menu" onClick={()=>dialog.current?.close()}>{t("Lihat menu","View menu")}</a></> :
         <form onSubmit={e=>{e.preventDefault();order(e.currentTarget)}}>
-          {menu.map((p,i)=>qty[i]>0 && <div className="item" key={p.name}><Photo index={i+1}/><div>{p.name}<br/><small>{money(qty[i]*p.price)}</small></div>{quantity(i)}</div>)}
+          {menu.map((p,i)=>qty[i]>0 && <div className="item" key={p.id}><div className="photo" style={art(p.image)}/><div>{p.name}<br/><small>{money(qty[i]*p.price)}</small></div>{quantity(i)}</div>)}
           <div className="line"><strong>{t("Total brownies","Subtotal")}</strong><strong>{money(total)}</strong></div>
           <InputField label={t("Nama penerima","Recipient name")} name="nama" autoComplete="name" required pattern=".*\S.*"/>
           <InputField label={t("Nomor WhatsApp","WhatsApp number")} type="tel" name="hp" autoComplete="tel" required pattern="[+]?[0-9]{8,15}" placeholder="08…"/>
           <label>{t("Cara menerima","Order method")}<select value={delivery?"delivery":"pickup"} onChange={e=>setDelivery(e.target.value==="delivery")}><option value="pickup">{t("Ambil sendiri","Pickup")}</option><option value="delivery">{t("Diantar","Delivery")}</option></select></label>
           {delivery && <InputField label={t("Alamat lengkap","Delivery address")} name="alamat" required pattern=".*\S.*" description={t("Ongkir dikonfirmasi lewat WhatsApp.","Delivery fees are confirmed on WhatsApp.")}/>}
           <InputField label={t("Catatan (opsional)","Notes (optional)")} name="catatan"/>
-          <Button type="submit">{t("Lanjut ke WhatsApp","Continue to WhatsApp")} <ArrowUpRight size={18}/></Button>
+          {status==="changed"&&<p role="alert">{t("Menu berubah. Periksa kembali total sebelum melanjutkan.","Menu updated. Review your total before continuing.")}</p>}
+          {status==="offline"&&<p role="alert">{t("Harga belum bisa diperiksa. Coba lagi.","Unable to check prices. Try again.")}</p>}
+          <Button disabled={status==="checking"||status==="loading"} type="submit">{t("Lanjut ke WhatsApp","Continue to WhatsApp")} <ArrowUpRight size={18}/></Button>
         </form>}
       </div>
     </dialog>

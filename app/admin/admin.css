@@ -1,0 +1,43 @@
+.cms{display:grid;grid-template-columns:238px 1fr;min-height:100dvh;background:#f5f6f7;color:#203038;font:16px/1.5 var(--jakarta),Arial,sans-serif}
+.cms aside{background:#19363c;color:white;padding:32px 16px;display:flex;flex-direction:column;gap:8px}
+.cms aside strong{padding:0 14px 32px;font-size:23px}
+.cms button,.cms aside a{display:flex;align-items:center;gap:10px;padding:12px 16px;border-radius:5px;font-weight:600}
+.cms aside button[aria-pressed=true],.cms aside button:hover,.cms aside a:hover{background:#315a60;color:white}
+.cms button:disabled{opacity:.55;cursor:default}
+.cms .workspace{width:min(100%,1040px);padding:40px 5%;margin:auto;margin-top:0;min-width:0}
+.cms h1{font:750 clamp(25px,3vw,38px)/1.2 var(--jakarta),Arial,sans-serif;letter-spacing:-.04em}
+.cms .bar,.cms .save,.cms .preview{display:flex;gap:16px;align-items:center;justify-content:space-between;flex-wrap:wrap;padding:20px 0}
+.cms .bar button,.cms .save button,.cms.login button{background:#00696b;color:white}
+.cms fieldset{border:none;min-width:0;margin:0;padding:0}
+.cms .record{display:grid;grid-template-columns:minmax(0,1fr) 52px;background:white;border-bottom:1px solid #dae1e1}
+.cms .entry{text-align:left;overflow-wrap:anywhere}
+.cms .entry:hover,.cms .entry[aria-expanded=true]{background:#e6f3f1}
+.cms .entry small{display:block;color:#486269;font-weight:500}
+.cms .entry>small{margin-left:auto}
+.cms .thumb{width:54px;aspect-ratio:1;border-radius:6px;flex:none}
+.cms .editor{grid-column:1/-1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:center;gap:16px;padding:20px}
+.cms label{margin:0;display:block;font-size:14px;font-weight:600}
+.cms input,.cms textarea,.cms select{font:16px var(--jakarta),sans-serif;width:100%;min-width:0;background:white;color:#203038;border:1px solid #aebfc4;padding:10px;border-radius:4px;margin:6px 0;display:block}
+.cms input[type=checkbox]{display:inline;width:18px;height:18px;vertical-align:middle;accent-color:#00696b}
+.cms input[type=color]{height:48px;padding:4px}
+.cms textarea{min-height:115px}
+.cms .remove{color:#a12232;justify-self:start}
+.cms .preview{padding:20px;color:white;border-radius:6px}
+.cms .preview strong{font:34px var(--bodoni),serif}
+.cms .save{position:sticky;bottom:0;background:#f5f6f7;padding-bottom:calc(20px + env(safe-area-inset-bottom));font-size:14px}
+.cms .notice{padding:14px;background:#fff1c8;color:#604515;font-size:14px}
+.cms.login{display:grid;grid-template-columns:1fr;place-items:center}
+.cms.login form{background:white;padding:32px;width:min(94%,420px);display:grid;gap:20px}
+@media(max-width:760px){
+.cms{display:block}
+.cms aside{flex-direction:row;flex-wrap:wrap;gap:0;padding:14px}
+.cms aside strong{width:100%;padding:4px 8px 10px}
+.cms aside a,.cms aside button{padding:10px 8px;font-size:14px;gap:4px}
+.cms aside svg{width:16px}
+.cms .editor{grid-template-columns:1fr;padding:14px}
+.cms .workspace{padding:12px 4%}
+.cms .thumb{width:32px}
+.cms .entry{padding:12px 6px;font-size:14px}
+.cms .record{grid-template-columns:minmax(0,1fr) 42px}
+.cms .move{padding:10px}
+}
